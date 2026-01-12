@@ -9,7 +9,10 @@ namespace Muresan_Corina_Lab2.Models
         public int ID { get; set; }
 
         [Display(Name = "Book Title")]
-        public string Title { get; set; }
+        [Required(ErrorMessage = "Book Title is required.")]
+        [StringLength(150, MinimumLength = 3,
+    ErrorMessage = "Book Title must have between 3 and 150 characters.")]
+        public string Title { get; set; } = string.Empty;
 
         [Column(TypeName = "decimal(6, 2)")]
         public decimal Price { get; set; }
